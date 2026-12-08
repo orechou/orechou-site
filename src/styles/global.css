@@ -1,0 +1,232 @@
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light dark;
+  /* Palette from hugo-theme-kami/assets/css/kami.css. */
+  --paper: #f5f4ed;
+  --sheet: #faf9f5;
+  --ink: #141413;
+  --body: #504e49;
+  --muted: #6b6a64;
+  --rule: #e5e3d8;
+  --accent: #1b365d;
+  --soft: #e8e6dc;
+  --latin: Charter, 'Source Serif 4 Variable', Georgia, serif;
+  --serif-sc: 'Kaiti SC', STKaiti, KaiTi, 'Songti SC', 'OreChou Serif SC', 'Source Serif 4 Variable', serif;
+  --serif: var(--latin);
+  --ui: system-ui, sans-serif;
+  --gutter: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #191917;
+    --sheet: #22211e;
+    --ink: #f0ece2;
+    --body: #d7d2c4;
+    --muted: #b3ad9f;
+    --rule: #403e35;
+    --accent: #aec8ec;
+    --soft: #303029;
+  }
+}
+
+:root:lang(zh-CN) {
+  --serif: var(--serif-sc);
+  --ui: var(--serif);
+  letter-spacing: .35px;
+}
+
+:root:lang(zh-Hant) {
+  --serif: 'Kaiti TC', DFKai-SB, 'Songti TC', 'OreChou Serif TC', 'Source Serif 4 Variable', serif;
+  --ui: var(--serif);
+  letter-spacing: .35px;
+}
+
+:root:lang(ja) {
+  --serif: 'Yu Mincho', 'Hiragino Mincho ProN', 'OreChou Serif JP', 'Source Serif 4 Variable', serif;
+}
+
+:root:lang(ko) {
+  --serif: AppleMyungjo, Batang, 'OreChou Serif KR', 'Source Serif 4 Variable', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--body);
+  font: 400 16px/1.55 var(--serif);
+  overflow-wrap: anywhere;
+}
+h1, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1 { color: var(--ink); font-weight: 500; line-height: 1.15; }
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .22em;
+}
+a:hover { text-decoration-line: underline; }
+img { display: block; width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+::selection { background: var(--accent); color: var(--paper); }
+.icon { display: inline-grid; flex: none; place-items: center; }
+.icon svg { display: block; stroke-width: 1.5; }
+
+.page { width: min(1440px, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.skip-link {
+  position: fixed;
+  z-index: 5;
+  inset: 10px auto auto 10px;
+  transform: translateY(-160%);
+  padding: 8px 14px;
+  background: var(--sheet);
+}
+.skip-link:focus { transform: none; }
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(12px, 2vw, 28px);
+  min-height: 104px;
+}
+.site-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline-end: auto;
+  border-radius: 4px;
+}
+.site-mark img { width: 44px; }
+.site-mark:hover { background: var(--soft); }
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  font: 400 16px/1.4 var(--ui);
+}
+.main-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.main-nav a:hover { color: var(--accent); }
+
+.language-picker { position: relative; z-index: 2; flex: none; font: 400 14px/1.45 var(--ui); }
+.language-picker summary {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.language-picker summary::-webkit-details-marker { display: none; }
+.language-picker[open] summary, .language-picker summary:hover {
+  background: var(--sheet);
+  border-color: var(--rule);
+  color: var(--accent);
+}
+.language-chevron {
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.language-picker[open] .language-chevron { transform: translateY(1px) rotate(225deg); }
+.language-picker ul {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto auto;
+  width: max-content;
+  min-width: 144px;
+  padding: 5px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+}
+.language-picker li a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 10px;
+  color: var(--body);
+}
+.language-picker li a:hover, .language-picker li a[aria-current='page'] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.language-picker li a[aria-current='page'] { font-weight: 600; }
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 48px;
+  margin-top: 40px;
+  padding-bottom: 64px;
+}
+.intro h1 {
+  font-family: var(--serif-sc);
+  font-size: clamp(34px, 3.2vw, 46px);
+}
+.intro-motto { margin-top: 9px; color: var(--muted); font-size: 16px; }
+.bio { max-width: 44ch; margin-top: 32px; font-size: 17px; line-height: 1.85; }
+.bio p + p { margin-top: 16px; }
+.intro-author {
+  margin-top: 24px;
+  color: var(--ink);
+  font: 500 16px/1.4 var(--latin);
+}
+.contact-link { display: inline-block; margin-top: 12px; padding-block: 8px; font-size: 15px; }
+.site-stats {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.home-image {
+  aspect-ratio: 20 / 17;
+  object-fit: contain;
+  border-radius: 12px;
+  /* Match the photo edges to keep the full rings visible in the taller frame. */
+  background: #050505;
+}
+
+.not-found { max-width: 38ch; padding-block: 38px; }
+.intro-role { color: var(--muted); font-size: 15px; }
+.not-found h1 { margin-block: 12px; font-size: clamp(32px, 5vw, 48px); }
+
+@media (max-width: 1100px) {
+  :root { --gutter: 28px; }
+  .home { gap: 30px; }
+}
+
+@media (max-width: 700px) {
+  :root { --gutter: 18px; }
+  .masthead { min-height: 82px; gap: 12px; }
+  .main-nav { font-size: 14px; }
+  .language-picker { font-size: 13px; }
+  .language-picker summary { padding-inline: 3px; gap: 6px; }
+  .home { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 23px; padding-bottom: 32px; }
+  .bio { max-width: 46ch; margin-top: 22px; }
+  .bio p + p { margin-top: 10px; }
+  .home-image { aspect-ratio: 4 / 3; }
+}

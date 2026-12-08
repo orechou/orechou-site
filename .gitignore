@@ -1,0 +1,29 @@
+# Dependencies and generated files
+/node_modules/
+/dist/
+/.astro/
+/src/styles/generated/
+
+# Local Cloudflare state and credentials
+/.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!/.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local previews and test artifacts
+/output/
+/.playwright-cli/
+/playwright-report/
+/test-results/
+/coverage/
+*.log
+
+# macOS metadata
+.DS_Store

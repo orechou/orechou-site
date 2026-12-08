@@ -1,0 +1,31 @@
+---
+import { locales, type Locale } from '../data/locales';
+import { copy } from '../data/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<details class="language-picker">
+  <summary aria-label={`${copy[locale.code].languages}: ${locale.label}`}>
+    <span lang={locale.code}>{locale.label}</span><span class="language-chevron" aria-hidden="true"></span>
+  </summary>
+  <ul aria-label={copy[locale.code].languages}>
+    {locales.map((other) => (
+      <li><a href={other.path} lang={other.code} hreflang={other.code} aria-current={other.code === locale.code ? 'page' : undefined}>{other.label}</a></li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  for (const picker of document.querySelectorAll<HTMLDetailsElement>('.language-picker')) {
+    document.addEventListener('click', (event) => {
+      if (picker.open && event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+    });
+    picker.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !picker.open) return;
+      event.preventDefault();
+      picker.open = false;
+      picker.querySelector('summary')?.focus();
+    });
+  }
+</script>

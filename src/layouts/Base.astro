@@ -1,0 +1,54 @@
+---
+import '../styles/generated/fonts.css';
+import '../styles/global.css';
+import { defaultLocale, locales, type Locale } from '../data/locales';
+import { copy, site } from '../data/site';
+
+interface Props { locale: Locale; notFound?: boolean }
+const { locale, notFound = false } = Astro.props;
+const text = copy[locale.code];
+const title = notFound ? `${text.notFound.title} | ${site.name}` : site.name;
+const description = notFound ? text.notFound.description : text.description;
+const canonical = new URL(locale.path, Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.author,
+  url: Astro.site?.href,
+  description,
+  sameAs: [site.github, site.social],
+};
+---
+<!doctype html>
+<html lang={locale.code}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191917" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content={description} />
+    <meta name="author" content={site.author} />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    {notFound ? <meta name="robots" content="noindex,follow" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {locales.map((other) => <link rel="alternate" hreflang={other.code} href={new URL(other.path, Astro.site)} />)}
+        <link rel="alternate" hreflang="x-default" href={new URL(defaultLocale.path, Astro.site)} />
+        <link rel="sitemap" href="/sitemap.xml" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:locale" content={locale.ogLocale} />
+        {locales.filter((other) => other.code !== locale.code).map((other) => <meta property="og:locale:alternate" content={other.ogLocale} />)}
+        <meta name="twitter:card" content="summary" />
+        <script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
+      </>
+    )}
+  </head>
+  <body><slot /></body>
+</html>

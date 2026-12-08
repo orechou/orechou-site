@@ -1,0 +1,14 @@
+---
+import type { Locale } from '../data/locales';
+import { site } from '../data/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+
+<a class="site-mark" href={locale.path} aria-label={site.name} lang="zh-CN">
+  <picture>
+    <source srcset="/brand/mark-dark.svg" media="(prefers-color-scheme: dark)" />
+    <img src="/brand/mark-light.svg" alt="" width="44" height="44" />
+  </picture>
+</a>
