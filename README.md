@@ -39,7 +39,7 @@ PATH="$(brew --prefix node@24)/bin:$PATH" npm run dev
 
 ## 博客和部署
 
-博客入口默认指向 `https://www.orechou.com`。博客迁移并确认新域名可访问后，可以在构建时设置 `PUBLIC_BLOG_URL=https://blog.orechou.com`。
+博客入口默认指向 `https://blog.orechou.com`。如需覆盖地址，可在构建时设置 `PUBLIC_BLOG_URL`。
 
 Astro 将页面、字体和图片优化结果输出到 `dist/`。`wrangler.jsonc` 已配置 Cloudflare Workers Static Assets，可以先用预览域名检查。正式域名、旧地址跳转和 Hugo 博客按[部署与域名迁移](../docs/deployment.md)的顺序处理。
 
