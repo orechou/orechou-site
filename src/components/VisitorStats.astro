@@ -1,10 +1,7 @@
 ---
-import type { Locale } from '../data/locales';
 import { copy } from '../data/site';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
-const { visitors, views } = copy[locale.code].stats;
+const { visitors, views } = copy.stats;
 ---
 
 <p class="site-stats" data-visitors={visitors} data-views={views} hidden></p>
@@ -20,10 +17,8 @@ const { visitors, views } = copy[locale.code].stats;
           const { visitors, views } = await response.json();
           if (!Number.isSafeInteger(visitors) || !Number.isSafeInteger(views)) return;
 
-          const locale = document.documentElement.lang;
-          const number = new Intl.NumberFormat(locale);
-          const visitorLabel = locale === 'en' && visitors === 1 ? 'visitor' : stats.dataset.visitors;
-          const viewLabel = locale === 'en' && views === 1 ? 'view' : stats.dataset.views;
+          const number = new Intl.NumberFormat('zh-CN');
+          const { visitors: visitorLabel, views: viewLabel } = stats.dataset;
           stats.textContent = `${number.format(visitors)} ${visitorLabel} · ${number.format(views)} ${viewLabel}`;
           stats.hidden = false;
         })

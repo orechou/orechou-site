@@ -1,12 +1,10 @@
 import { readFile, readdir, access } from 'node:fs/promises';
 import { resolve, dirname, join, relative } from 'node:path';
 import { parse } from 'parse5';
-import { defaultLocale, locales } from '../src/data/locales.ts';
 
 const root = resolve('dist');
-const origin = 'https://orechou.com';
-const homepages = new Map(locales.map((locale) => [`${locale.path.slice(1)}index.html`, locale]));
-const seenHomepages = new Set();
+const homepageUrl = 'https://orechou.com/';
+const expectedPages = new Set(['index.html', '404.html']);
 const errors = [];
 let characters = 0;
 let pages = 0;
@@ -19,13 +17,10 @@ async function files(path) {
 for (const path of (await files(root)).filter((file) => file.endsWith('.html'))) {
   pages++;
   const file = relative(root, path).split('\\').join('/');
-  const locale = homepages.get(file);
-  if (locale) seenHomepages.add(file);
+  if (!expectedPages.delete(file)) errors.push(`发现多余的 HTML 页面：${file}`);
   const doc = parse(await readFile(path, 'utf8'));
   const ids = new Set();
   const links = [];
-  const alternates = new Map();
-  const pickerLinks = new Map();
   let canonical;
   function walk(node, skip = false) {
     const attributes = Object.fromEntries((node.attrs || []).map((attr) => [attr.name, attr.value]));
@@ -40,31 +35,15 @@ for (const path of (await files(root)).filter((file) => file.endsWith('.html')))
     for (const key of ['href', 'src', 'poster']) {
       if (attributes[key]) links.push(attributes[key]);
     }
-    if (node.tagName === 'html' && attributes.lang !== (locale || defaultLocale).code) errors.push(`页面语言错误：${file}`);
+    if (node.tagName === 'html' && attributes.lang !== 'zh-CN') errors.push(`页面语言错误：${file}`);
     if (node.tagName === 'link' && attributes.rel === 'canonical') canonical = attributes.href;
     if (node.tagName === 'link' && attributes.rel === 'alternate' && attributes.hreflang) {
-      if (alternates.has(attributes.hreflang)) errors.push(`重复的语言版本：${file} (${attributes.hreflang})`);
-      alternates.set(attributes.hreflang, attributes.href);
-    }
-    if (node.tagName === 'a' && attributes.lang && attributes.hreflang) {
-      if (attributes.lang !== attributes.hreflang) errors.push(`语言入口标记错误：${file} (${attributes.hreflang})`);
-      pickerLinks.set(attributes.hreflang, attributes);
+      errors.push(`发现多余的语言版本：${file} (${attributes.hreflang})`);
     }
     for (const child of node.childNodes || []) walk(child, hidden);
   }
   walk(doc);
-  if (locale) {
-    if (canonical !== new URL(locale.path, origin).href) errors.push(`规范地址错误：${file}`);
-    for (const [code, target] of [...locales.map((other) => [other.code, other.path]), ['x-default', defaultLocale.path]]) {
-      const href = alternates.get(code);
-      if (href !== new URL(target, origin).href) errors.push(`语言版本地址错误：${file} (${code})`);
-    }
-    for (const { code, path: target } of locales) {
-      const link = pickerLinks.get(code);
-      const current = code === locale.code ? 'page' : undefined;
-      if (link?.href !== target || link['aria-current'] !== current) errors.push(`语言切换链接错误：${file} (${code})`);
-    }
-  }
+  if (file === 'index.html' && canonical !== homepageUrl) errors.push(`规范地址错误：${file}`);
   for (const link of links) {
     if (link.startsWith('#')) {
       if (!ids.has(link.slice(1))) errors.push(`失效页面锚点：${link} (${path})`);
@@ -78,10 +57,10 @@ for (const path of (await files(root)).filter((file) => file.endsWith('.html')))
   }
 }
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
-const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
-for (const [file, locale] of homepages) {
-  if (!seenHomepages.has(file)) errors.push(`缺少语言页面：${locale.path}`);
-  if (!sitemapUrls.has(new URL(locale.path, origin).href)) errors.push(`站点地图缺少语言页面：${locale.path}`);
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+if (sitemapUrls.length !== 1 || sitemapUrls[0] !== homepageUrl) {
+  errors.push(`站点地图应仅包含首页：${homepageUrl}`);
 }
+for (const file of expectedPages) errors.push(`缺少页面：${file}`);
 if (errors.length) throw new Error([...new Set(errors)].join('\n'));
-console.log(`验证完成：${seenHomepages.size} 种语言、${pages} 个 HTML 页面、${characters} 个文字字符；语言标记、站点地图、锚点和本地资源均通过。`);
+console.log(`验证完成：${pages} 个简体中文 HTML 页面、${characters} 个文字字符。语言标记、站点地图、锚点和本地资源均通过。`);

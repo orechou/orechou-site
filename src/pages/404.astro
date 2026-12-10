@@ -1,16 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import LanguagePicker from '../components/LanguagePicker.astro';
 import SiteMark from '../components/SiteMark.astro';
-import { defaultLocale } from '../data/locales';
 import { copy } from '../data/site';
-const text = copy[defaultLocale.code].notFound;
+const text = copy.notFound;
 ---
-<Base locale={defaultLocale} notFound>
+<Base notFound>
   <div class="page">
     <header class="masthead">
-      <SiteMark locale={defaultLocale} />
-      <LanguagePicker locale={defaultLocale} />
+      <SiteMark />
     </header>
     <main class="not-found">
       <p class="intro-role">404</p>

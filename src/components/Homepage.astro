@@ -2,40 +2,33 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
-import LanguagePicker from './LanguagePicker.astro';
 import SiteMark from './SiteMark.astro';
 import VisitorStats from './VisitorStats.astro';
-import { copy, site } from '../data/site';
-import type { Locale } from '../data/locales';
+import { copy as text, site } from '../data/site';
 import { blogUrl } from '../lib/links';
 import saturn from '../assets/cassini-saturn-shadow.jpg';
-
-interface Props { locale: Locale }
-const { locale } = Astro.props;
-const text = copy[locale.code];
 ---
 
-<Base locale={locale}>
+<Base>
   <a class="skip-link" href="#main">{text.skip}</a>
   <div class="page">
     <header class="masthead" id="top">
-      <SiteMark locale={locale} />
+      <SiteMark />
       <nav class="main-nav" aria-label={text.nav}>
         <a class="nav-item" href={blogUrl()} hreflang="zh-CN"><span>{text.blog}</span></a>
         <a class="nav-item" href={site.github} lang="en"><span>GitHub</span><Icon name="arrow-up-right" size={12} /></a>
-        <LanguagePicker locale={locale} />
       </nav>
     </header>
 
     <main id="main" class="home" tabindex="-1">
       <div id="about" class="intro">
-        <h1 lang="zh-CN">{site.name}</h1>
+        <h1>{site.name}</h1>
         <p class="intro-motto">{text.motto}</p>
         <div class="bio">
           {text.bio.map((paragraph) => <p>{paragraph}</p>)}
         </div>
         <p class="intro-author" lang="en"><span aria-hidden="true">— </span>{site.author}</p>
-        <VisitorStats locale={locale} />
+        <VisitorStats />
       </div>
       <Image
         class="home-image"

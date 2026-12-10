@@ -8,6 +8,6 @@
 
 Astro 在构建时为首页配图生成多个宽度的 WebP。
 
-简体和繁体中文优先使用系统楷体，日语和韩语正文优先使用各自的系统衬线字体。缺少对应字形时回退到 [Noto Serif SC](https://fontsource.org/fonts/noto-serif-sc)、[TC](https://fontsource.org/fonts/noto-serif-tc)、[JP](https://fontsource.org/fonts/noto-serif-jp)、[KR](https://fontsource.org/fonts/noto-serif-kr) 的 WOFF2 子集。英文优先使用 Charter，回退到 [Source Serif 4](https://github.com/adobe-fonts/source-serif)。中文导航沿用楷体，其他语种的导航使用系统界面字体。随站分发的字体采用 SIL OFL 1.1，许可文本见 [`font-license.txt`](public/font-license.txt)。
+简体中文优先使用系统楷体，缺少对应字形时回退到 [Noto Serif SC](https://fontsource.org/fonts/noto-serif-sc) 的 WOFF2 子集。拉丁字体使用 Charter 和 [Source Serif 4](https://github.com/adobe-fonts/source-serif)。随站分发的字体采用 SIL OFL 1.1，许可文本见 [`font-license.txt`](public/font-license.txt)。
 
 图标来自 [Tabler Icons](https://github.com/tabler/tabler-icons)（MIT），构建时内嵌 SVG。
