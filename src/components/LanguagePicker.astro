@@ -6,7 +6,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 ---
 <details class="language-picker">
-  <summary aria-label={`${copy[locale.code].languages}: ${locale.label}`}>
+  <summary class="nav-item" aria-label={`${copy[locale.code].languages}: ${locale.label}`}>
     <span lang={locale.code}>{locale.label}</span><span class="language-chevron" aria-hidden="true"></span>
   </summary>
   <ul aria-label={copy[locale.code].languages}>

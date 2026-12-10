@@ -21,10 +21,10 @@ const text = copy[locale.code];
     <header class="masthead" id="top">
       <SiteMark locale={locale} />
       <nav class="main-nav" aria-label={text.nav}>
-        <a href={blogUrl()} hreflang="zh-CN">{text.blog}</a>
-        <a href={site.github} lang="en">GitHub<Icon name="arrow-up-right" size={12} /></a>
+        <a class="nav-item" href={blogUrl()} hreflang="zh-CN"><span>{text.blog}</span></a>
+        <a class="nav-item" href={site.github} lang="en"><span>GitHub</span><Icon name="arrow-up-right" size={12} /></a>
+        <LanguagePicker locale={locale} />
       </nav>
-      <LanguagePicker locale={locale} />
     </header>
 
     <main id="main" class="home" tabindex="-1">
