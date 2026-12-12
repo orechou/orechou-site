@@ -1,13 +1,14 @@
 export const site = {
   name: '奥力手记',
   author: 'OreChou',
+  knowledge: 'https://knowledge.orechou.com/',
   github: 'https://github.com/orechou',
   social: 'https://x.com/OreoChou',
 } as const;
 
 export const copy = {
   description: 'OreChou 的个人主页与博客「奥力手记」。所有的文字，致来客，也致十年后的自己。',
-  nav: '主导航', skip: '跳到主要内容', blog: '博客',
+  nav: '主导航', skip: '跳到主要内容', blog: '博客', knowledge: '知识',
   motto: '所有的文字，致来客，也致十年后的自己。',
   bio: [
     '我在重庆做软件开发。工作之外，喜欢读书、听音乐，也玩游戏。',
